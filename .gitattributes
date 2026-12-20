@@ -1,0 +1,2 @@
+# Scripts must keep Linux line endings, also when cloned on Windows
+* text eol=lf

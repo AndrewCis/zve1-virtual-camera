@@ -1,0 +1,4 @@
+__pycache__/
+examples/demo/out/
+# Files read from your own camera belong to its maker. Keep them here and never publish them.
+local/

@@ -1,0 +1,12 @@
+{
+  "name": "demo-@KIND@",
+  "profile": "zve1_202",
+  "report": "/tmp_wbshd/report.txt",
+  "install": {"helper": "install.so", "done": "INSTALL_DONE"},
+  "uninstall": {"helper": "uninstall.so", "done": "UNINSTALL_DONE"},
+  "refuses_mixed": "not a known version",
+  "alarms": ["DANGER"],
+  "script": {"path": "/usr/bin/startDemo.sh", "stock": "stock.sh", "patched": "patched.sh"},
+  "service": "/usr/bin/demo_service",
+  "program": {"path": "/setting/demo", "file": "program"}
+}

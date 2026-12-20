@@ -1,0 +1,46 @@
+{
+  "name": "Sony ZV-E1, firmware 2.02",
+  "kernel": {
+    "page": "https://oss.sony.net/Products/Linux/DI/ZV-E1_Ver202.html",
+    "url": "https://prodgpl.blob.core.windows.net/download/DI/20251111_ZV-E1_Ver.2.02/linux-kernel.tar.gz",
+    "sha256": "ee40c1168e2e43f3bec273d78c56fc6a427412e76d543d13e1f28e9f64695df2",
+    "folder": "linux-kernel",
+    "defconfig": "qemu_defconfig"
+  },
+  "cpu": "cortex-a53",
+  "folders": ["/tmp_bt"],
+  "tmpfs": ["/tmp_wbshd", "/tmp", "/log"],
+  "system": {
+    "number": 15, "device": "nflasha15", "mount": "/usr",
+    "options": "ro,sync,noatime,nodiratime,errors=continue",
+    "kb": 732160, "fs_kb": 679436, "test_kb": 32768,
+    "layouts": {
+      "camera": ["-b", "1024", "-I", "256", "-O", "ext_attr,resize_inode,dir_index,filetype,sparse_super,large_file", "-g", "8192"],
+      "4k_128": ["-b", "4096", "-I", "128", "-O", "^resize_inode,^dir_index,^ext_attr,^large_file"],
+      "4k_256": ["-b", "4096", "-I", "256", "-O", "^resize_inode,^dir_index,^ext_attr,^large_file"],
+      "1k_128": ["-b", "1024", "-I", "128", "-O", "^resize_inode,^dir_index,^ext_attr,^large_file"]
+    },
+    "inodes_per_group": {"camera": 2048}
+  },
+  "settings": {
+    "number": 2, "device": "nflasha2", "mount": "/setting",
+    "options": "sync,noatime,nodiratime,fmask=0022,dmask=0022,codepage=437,iocharset=ascii,shortname=mixed,posix_attr,avoid_dlink,errors=remount-ro",
+    "kb": 20480,
+    "layouts": {
+      "camera": ["-F", "12", "-s", "32", "-f", "1", "-R", "1", "-r", "512", "-a"],
+      "two_tables": ["-F", "12", "-s", "32", "-f", "2", "-R", "1", "-r", "512", "-a"],
+      "fat16": ["-F", "16", "-s", "4"]
+    },
+    "file_sizes": [4096, 88, 2362349, 66036, 16875, 5242880, 0, 51200, 1731, 4427776, 2828, 2362349],
+    "repair": "dosfsck -Y"
+  },
+  "disks": [
+    {"name": "camera", "system": "camera", "settings": "camera"},
+    {"name": "two_tables", "system": "camera", "settings": "two_tables"},
+    {"name": "edge340", "system": "camera", "settings": "camera", "fill_to": 340},
+    {"name": "edge681", "system": "camera", "settings": "camera", "fill_to": 681},
+    {"name": "4k_128_fat16", "system": "4k_128", "settings": "fat16"},
+    {"name": "4k_256_fat16", "system": "4k_256", "settings": "fat16"},
+    {"name": "1k_128_fat16", "system": "1k_128", "settings": "fat16"}
+  ]
+}
