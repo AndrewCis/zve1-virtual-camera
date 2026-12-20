@@ -29,8 +29,8 @@ do_tasks() {
       sleep_long)                                                # the same, but it stays asleep so that the machine can be cut or saved
         echo 60 > /sys/module/suspend/parameters/pm_test_delay; echo 8 > /proc/sys/kernel/printk; doze ;;
       running) echo "@@RUNNING pid=$(running)" ;;
-      service)                                                   # the camera's start-up script, as it is now, with a pretend service
-        echo "@@SERVICE"; rm -f /tmp/service_calls; PATH=$CAM sh $SCRIPT; echo "rc=$?"; sleep 1
+      service)                                                   # the camera's start-up script, as it is now, with a pretend service. It finds the camera's programs only
+        echo "@@SERVICE"; rm -f /tmp/service_calls; PATH=/camera sh $SCRIPT; echo "rc=$?"; sleep 1
         echo "service=$(cat /tmp/service_calls 2>/dev/null | wc -l) programs=$(running | wc -w)"; echo "@@END" ;;
       repair)                                                    # what the camera does with this disk when it repairs it
         umount $SET_MOUNT 2>/dev/null; echo "@@REPAIR umount=$?"; PATH=$CAM sh -c "/camera/$REPAIR /dev/$SET_DEVICE" 2>&1; echo "@@REPAIRED rc=$?"

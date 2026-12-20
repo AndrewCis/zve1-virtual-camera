@@ -115,7 +115,7 @@ def prepare():
     sh("aarch64-linux-gnu-gcc", "-O1", "-Wall", "-rdynamic", "-o", d / "bin/loader", HERE / "guest/loader.c", "-ldl")
     theirs = JOB["folder"] / JOB["camera_programs"] if "camera_programs" in JOB else None
     shutil.copy(theirs / "busybox" if theirs else ours, d / "camera/busybox")
-    for n in "sh mv sleep echo rm cat killall test [".split():
+    for n in JOB.get("camera_links", "sh mv sleep echo rm cat killall test [".split()):
         os.symlink("busybox", d / "camera" / n)
     os.symlink("/camera/busybox", d / "bin/sh")
     if theirs:
@@ -454,7 +454,9 @@ def agree(text, s):
     if not m:
         return False
     seen = {"/" + n.lower() for n in m[-1][1].splitlines()}
-    return seen == {n.replace(" (again)", "") for n in s["names"]} and (hashlib.sha256(PROGRAM).hexdigest() in m[-1][0]) == (s["program"] == "whole")
+    # Between that look and this reading, a program of yours that was just installed may have started and written its own files (`keeps`)
+    late = seen ^ {n.replace(" (again)", "") for n in s["names"]}
+    return (not late or s["program"] == "whole" and all(any(fnmatch(x, k.lower()) for k in JOB.get("keeps", [])) for x in late)) and (hashlib.sha256(PROGRAM).hexdigest() in m[-1][0]) == (s["program"] == "whole")
 
 
 def starts(text):
@@ -635,7 +637,7 @@ def recover():
         img.unlink()
         if not agree(t, s):
             bad(kind, what, "this program and the camera's kernel do not see the same files", s["names"], t[-700:])
-        ended, expected = done(what, t), (1, int(script == "patched" and program in ("whole", "previous")))
+        ended, expected = done(what, t), (1, int(script == "patched" and program in (("whole",) if JOB["program"].get("script_checks_it") else ("whole", "previous"))))
         good = ended and as_it_should(what, u, s)
         if what == "install" and script == "mixed" and not ended:            # it may refuse a script that is neither: uninstall comes first
             good = JOB.get("refuses_mixed", "@@") in t and u["script"] == "mixed" and not u["check"] and u["others"] and s["others"]

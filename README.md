@@ -88,6 +88,8 @@ Optional:
 | `read_only` | List of `{"helper", "done"}` that must not write anything |
 | `self_check` | If your installer runs the new program to check itself: `command`, `file`, `wait_for` and the `answer` of a healthy camera. The program does run here, but there is no sensor for it to look at |
 | `camera_programs` | Folder with `busybox` and `dosfsck` **from your own camera**. Without it, Ubuntu's shell is used and `repair` is skipped |
+| `camera_links` | The names that are links to `busybox` on your camera (`ls -l /bin /sbin`). The start-up script finds only these here. Give the real list: a command that exists in the test and not on the camera hides a script that does nothing there. The ZV-E1, for example, has no `md5sum`, only `busybox md5sum` |
+| `script_checks_it` | Inside `program`: `true` if your start line runs the program only when its file is the exact one. Then a different program must not start |
 
 It only knows installers that change **one** script on the system disk and leave **one** program on the settings disk.
 
