@@ -12,7 +12,8 @@ node() { IFS=: read a b < /sys/class/block/$1/dev; mknod /dev/$2 b $a $b; }
 node vda$SYS_NUMBER $SYS_DEVICE; node vda$SET_NUMBER $SET_DEVICE
 settings() { mount -t vfat -o $SET_OPTIONS /dev/$SET_DEVICE $SET_MOUNT; echo "@@SETTINGS $?"; }
 written() { tr -s ' ' < /sys/block/vda/stat | cut -d' ' -f8; }     # sectors written since the start
-running() { ps | grep "$PROGRAM" | grep -v grep | sed 's/^ *\([0-9]*\) .*/\1/' | tr '\n' ' '; }
+# By the name of its file, wherever it runs from: a program may start again from a copy of itself elsewhere, under the same name.
+running() { ps | grep -E "/${PROGRAM##*/}( |\$)" | grep -v grep | sed 's/^ *\([0-9]*\) .*/\1/' | tr '\n' ' '; }
 doze() { echo freezer > /sys/power/pm_test; echo freeze > /sys/power/state; }
 
 do_tasks() {
